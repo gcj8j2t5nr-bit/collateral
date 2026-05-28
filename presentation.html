@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Collateral · Onalerona Buang · Impact Career Day 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#06091f;--navy2:#0d1435;--navy3:#152248;
+  --gold:#F5A623;--teal:#00D4C8;--red:#FF4D6D;--green:#2ECC71;
+  --white:#F0F4FF;--muted:rgba(240,244,255,.52);
+  --glass:rgba(255,255,255,.055);--gb:rgba(255,255,255,.09);
+  --r:18px;--font:clamp(14px,2.2vw,17px)
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--navy);color:var(--white);font-family:'Space Grotesk',sans-serif;font-size:var(--font);touch-action:none}
+
+/* CANVAS */
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* APP */
+#app{position:fixed;inset:0;z-index:1;overflow:hidden}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .55s ease,transform .55s cubic-bezier(.23,1,.32,1);transform:translateY(30px);padding:clamp(14px,4vw,48px) clamp(14px,5vw,64px) clamp(50px,8vw,80px)}
+.slide.active{opacity:1;pointer-events:all;transform:translateY(0)}
+
+/* GLASS */
+.glass{background:var(--glass);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(22px);border-radius:var(--r)}
+.gb{background:var(--gb);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(16px);border-radius:14px}
+
+/* TYPE */
+.eye{font-size:clamp(9px,1.5vw,12px);letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:clamp(8px,1.5vw,14px)}
+h1{font-family:'Syne',sans-serif;font-size:clamp(2.6rem,8vw,6.5rem);font-weight:800;line-height:.92;letter-spacing:-.03em}
+h2{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,5vw,3.6rem);font-weight:800;line-height:1;letter-spacing:-.02em}
+h3{font-family:'Syne',sans-serif;font-size:clamp(1.1rem,2.8vw,1.7rem);font-weight:700}
+.big{font-size:clamp(1rem,2vw,1.25rem);line-height:1.5;color:var(--muted)}
+.gold{color:var(--gold)}.teal{color:var(--teal)}.red{color:var(--red)}.green{color:var(--green)}
+
+/* TAGS */
+.tag{display:inline-block;padding:4px 12px;border-radius:50px;font-size:clamp(9px,1.4vw,11px);font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.tt{background:rgba(0,212,200,.15);color:var(--teal);border:1px solid rgba(0,212,200,.3)}
+.tg{background:rgba(245,166,35,.15);color:var(--gold);border:1px solid rgba(245,166,35,.3)}
+.tr{background:rgba(255,77,109,.15);color:var(--red);border:1px solid rgba(255,77,109,.3)}
+.tgr{background:rgba(46,204,113,.15);color:var(--green);border:1px solid rgba(46,204,113,.3)}
+
+/* CARDS */
+.card{padding:clamp(14px,2.5vw,22px);border-radius:16px;background:var(--glass);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(16px);transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-4px)}
+
+/* BUTTONS */
+.btn{padding:clamp(10px,1.5vw,13px) clamp(20px,3vw,30px);border:1.5px solid var(--teal);background:transparent;color:var(--teal);border-radius:50px;font-family:'Space Grotesk',sans-serif;font-size:clamp(13px,2vw,16px);font-weight:700;cursor:pointer;transition:all .25s;letter-spacing:.04em}
+.btn:hover,.btn:active{background:var(--teal);color:var(--navy)}
+.btng{border-color:var(--gold);color:var(--gold)}
+.btng:hover,.btng:active{background:var(--gold);color:var(--navy)}
+.btnr{border-color:var(--red);color:var(--red)}
+.btnr:hover,.btnr:active{background:var(--red);color:var(--white)}
+.btns{padding:8px 18px;font-size:clamp(12px,1.8vw,14px)}
+
+/* NAV */
+#pprev,#pnext{position:fixed;top:50%;z-index:200;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:var(--white);width:clamp(38px,5vw,48px);height:clamp(38px,5vw,48px);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:clamp(18px,2.5vw,24px);transition:all .2s;backdrop-filter:blur(12px);transform:translateY(-50%)}
+#pprev{left:clamp(8px,1.5vw,18px)}#pnext{right:clamp(8px,1.5vw,18px)}
+#pprev:hover,#pnext:hover{background:rgba(0,212,200,.2);border-color:var(--teal)}
+#pprev:disabled,#pnext:disabled{opacity:.15;cursor:default}
+#prog{position:fixed;bottom:0;left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .4s;z-index:200}
+#ctr{position:fixed;bottom:12px;right:16px;font-size:clamp(10px,1.5vw,12px);color:var(--muted);z-index:200}
+#prsntr{position:fixed;top:clamp(10px,1.5vw,18px);left:clamp(12px,2vw,24px);z-index:200;font-size:clamp(8px,1.2vw,11px);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#evtag{position:fixed;top:clamp(10px,1.5vw,18px);right:clamp(46px,7vw,72px);z-index:200;font-size:clamp(8px,1.2vw,10px)}
+#slbl{position:fixed;top:clamp(10px,1.5vw,18px);left:50%;transform:translateX(-50%);font-size:clamp(9px,1.4vw,11px);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);z-index:100}
+
+/* MENU */
+#mbtn{position:fixed;top:clamp(8px,1.2vw,14px);right:clamp(8px,1.2vw,16px);z-index:300;background:var(--glass);border:1px solid rgba(255,255,255,.12);color:var(--white);width:36px;height:36px;border-radius:9px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(12px)}
+#smenu{position:fixed;top:52px;right:clamp(8px,1.2vw,16px);z-index:300;background:rgba(6,9,31,.97);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:8px;width:clamp(180px,28vw,210px);display:none;backdrop-filter:blur(20px)}
+#smenu.open{display:block}
+#smenu button{display:block;width:100%;text-align:left;padding:6px 10px;background:transparent;border:none;color:var(--muted);font-family:'Space Grotesk',sans-serif;font-size:clamp(11px,1.6vw,13px);cursor:pointer;border-radius:7px;transition:all .2s}
+#smenu button:hover,#smenu button.cur{background:var(--glass);color:var(--white)}
+#smenu button.cur{color:var(--teal)}
+
+/* STEPS */
+.step{display:flex;align-items:center;gap:12px;padding:clamp(10px,1.5vw,14px) clamp(12px,2vw,18px);border-radius:12px;background:var(--glass);border:1px solid rgba(255,255,255,.08);margin-bottom:8px;cursor:pointer;transition:all .25s}
+.step:hover{border-color:var(--gold);transform:translateX(4px)}
+.snum{width:clamp(28px,4vw,34px);height:clamp(28px,4vw,34px);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:clamp(12px,1.8vw,15px);flex-shrink:0}
+.sinfo h4{font-size:clamp(13px,2vw,16px);font-weight:700;color:var(--white)}
+.sinfo p{font-size:clamp(11px,1.5vw,13px);color:var(--muted);margin-top:1px}
+
+/* QUIZ */
+.qopt{width:100%;text-align:left;padding:clamp(11px,1.8vw,14px) clamp(14px,2.5vw,20px);margin-bottom:8px;border-radius:12px;border:1.5px solid rgba(255,255,255,.1);background:var(--glass);color:var(--white);font-family:'Space Grotesk',sans-serif;font-size:clamp(13px,2vw,16px);cursor:pointer;transition:all .25s;text-align:left}
+.qopt:hover,.qopt:active{border-color:var(--teal);background:rgba(0,212,200,.08)}
+.qopt.ok{border-color:var(--green)!important;background:rgba(46,204,113,.15)!important;color:var(--green)!important}
+.qopt.ng{border-color:var(--red)!important;background:rgba(255,77,109,.12)!important;color:var(--red)!important}
+
+/* SALARY */
+.sb{margin-bottom:10px}
+.sb-lbl{display:flex;justify-content:space-between;font-size:clamp(11px,1.6vw,13px);margin-bottom:4px}
+.sb-track{height:8px;border-radius:50px;background:rgba(255,255,255,.08);overflow:hidden}
+.sb-fill{height:100%;border-radius:50px;transition:width 1.4s cubic-bezier(.23,1,.32,1);width:0}
+
+/* TIMELINE */
+.tl{position:relative;padding-left:clamp(28px,4vw,38px)}
+.tl::before{content:'';position:absolute;left:12px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--teal),var(--gold),var(--red))}
+.tli{position:relative;margin-bottom:clamp(12px,2vw,18px);opacity:0;transform:translateX(-14px);transition:all .5s}
+.tli.vis{opacity:1;transform:translateX(0)}
+.tldot{position:absolute;left:clamp(-24px,-3.5vw,-28px);top:4px;width:11px;height:11px;border-radius:50%;border:2px solid var(--navy)}
+.tli h4{font-size:clamp(13px,2vw,15px);font-weight:700;color:var(--white)}
+.tli p{font-size:clamp(11px,1.5vw,13px);color:var(--muted);margin-top:2px}
+
+/* FACT */
+.fact{padding:clamp(14px,2vw,18px) clamp(16px,2.5vw,22px);border-radius:12px;border-left:3px solid var(--gold);background:rgba(245,166,35,.07);font-size:clamp(13px,1.8vw,16px);line-height:1.6;color:var(--white)}
+
+/* FLOAT */
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.fp{animation:floatY 4s ease-in-out infinite}
+
+/* GRID */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.5vw,28px)}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(10px,2vw,18px)}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:clamp(8px,1.5vw,16px)}
+@media(max-width:640px){.g2{grid-template-columns:1fr}.g3{grid-template-columns:1fr 1fr}.g4{grid-template-columns:1fr 1fr}}
+
+/* ═══════ 3D JENGA ═══════ */
+#jenga-container{
+  perspective:900px;
+  width:clamp(200px,35vw,320px);
+  height:clamp(300px,50vh,440px);
+  position:relative;
+  flex-shrink:0
+}
+#jenga-scene{
+  width:100%;height:100%;
+  transform-style:preserve-3d;
+  transform:rotateX(10deg) rotateY(-20deg);
+  position:relative;
+  transition:transform .6s ease;
+  cursor:grab
+}
+#jenga-scene:active{cursor:grabbing}
+#jenga-stack{
+  position:absolute;
+  bottom:0;left:50%;
+  transform:translateX(-50%);
+  transform-style:preserve-3d;
+}
+.jrow{
+  display:flex;
+  position:absolute;
+  transform-style:preserve-3d;
+  transition:transform .4s ease, opacity .4s;
+}
+.jrow.even{transform:rotateY(0deg)}
+.jrow.odd{transform:rotateY(90deg)}
+
+/* Each block: 3D box */
+.jbl{
+  position:relative;
+  width:var(--bw,62px);
+  height:var(--bh,16px);
+  cursor:pointer;
+  transform-style:preserve-3d;
+  transition:transform .35s ease,opacity .35s;
+  margin:0 2px;
+}
+.jbl:hover .jbl-top{filter:brightness(1.35)}
+.jbl-face{position:absolute;border:1px solid rgba(0,0,0,.25)}
+.jbl-top{width:100%;height:100%;top:0;left:0;transform:translateZ(var(--bh,16px));display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;letter-spacing:.04em}
+.jbl-front{width:100%;height:var(--bd,14px);bottom:0;left:0;transform:translateY(100%) rotateX(-90deg);transform-origin:top}
+.jbl-right{width:var(--bd,14px);height:var(--bh,16px);top:0;right:0;transform:translateX(100%) rotateY(90deg);transform-origin:left}
+.jbl-left{width:var(--bd,14px);height:var(--bh,16px);top:0;left:0;transform:translateX(-100%) rotateY(-90deg);transform-origin:right}
+.jbl-back{width:100%;height:var(--bd,14px);top:0;left:0;transform:translateY(-100%) rotateX(90deg);transform-origin:bottom;opacity:.7}
+.jbl-bottom{width:100%;height:100%;bottom:0;left:0;transform:translateZ(0);opacity:.4}
+
+/* Removed / falling */
+@keyframes jfall{0%{transform:translateX(0) translateY(0) rotate(0);opacity:1}100%{transform:translateX(180px) translateY(200px) rotate(35deg);opacity:0}}
+.jbl.falling{animation:jfall .7s ease-in forwards;pointer-events:none}
+@keyframes jshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.shaking{animation:jshake .4s ease}
+
+/* DRAG ROTATE */
+#jenga-rotate-hint{font-size:11px;color:var(--muted);text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div id="prsntr">ONALERONA BUANG · COLLATERAL ANALYST</div>
+<div id="slbl"></div>
+<div id="evtag"><span class="tag tt">IMPACT CAREER DAY 2026</span></div>
+<button id="mbtn" onclick="toggleMenu()">☰</button>
+<div id="smenu"></div>
+<button id="pprev" onclick="prev()">‹</button>
+<button id="pnext" onclick="next()">›</button>
+<div id="prog"></div>
+<div id="ctr"></div>
+
+<div id="app">
+
+<!-- S0: TITLE -->
+<div class="slide" id="s0" data-label="Welcome">
+  <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:.15">
+    <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">
+      <rect x="50" y="380" width="60" height="320" fill="#1A2350"/>
+      <rect x="130" y="300" width="90" height="400" fill="#14214a"/>
+      <rect x="240" y="240" width="110" height="460" fill="#1A2350"/>
+      <rect x="370" y="180" width="130" height="520" fill="#14214a"/>
+      <rect x="520" y="220" width="100" height="480" fill="#1A2350"/>
+      <rect x="640" y="160" width="120" height="540" fill="#14214a"/>
+      <rect x="780" y="210" width="95" height="490" fill="#1A2350"/>
+      <rect x="900" y="260" width="110" height="440" fill="#14214a"/>
+      <rect x="1030" y="310" width="80" height="390" fill="#1A2350"/>
+      <rect x="1130" y="270" width="70" height="430" fill="#14214a"/>
+      <polyline points="0,560 100,510 200,480 300,500 400,420 500,360 600,380 700,310 800,325 900,270 1000,280 1100,230 1200,200" fill="none" stroke="#00D4C8" stroke-width="2.5" opacity=".8"/>
+      <polyline points="0,580 120,555 240,560 360,530 480,545 600,505 720,515 840,485 960,490 1080,460 1200,440" fill="none" stroke="#F5A623" stroke-width="1.5" opacity=".5" stroke-dasharray="8,4"/>
+    </svg>
+  </div>
+  <div style="text-align:center;position:relative;z-index:2;max-width:min(880px,95vw)">
+    <div class="eye">Impact Career Day · 2026 · Johannesburg</div>
+    <h1 style="margin-bottom:14px">WHAT IS<br><span class="gold">COLLATERAL</span>?</h1>
+    <p class="big" style="max-width:420px;margin:0 auto 28px">The hidden force behind every loan, every trade, every global market.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn" onclick="go(1)">Start →</button>
+      <span class="tag tg" style="padding:12px 16px">Grade 12 · Onalerona Buang</span>
+    </div>
+    <p style="margin-top:28px;font-size:clamp(11px,1.5vw,13px);opacity:.35">Born around 2008? This story starts that year.</p>
+  </div>
+</div>
+
+<!-- S1: WHAT IS -->
+<div class="slide" id="s1" data-label="What is Collateral?">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,40px);align-items:center;max-width:min(980px,96vw);width:100%">
+    <div>
+      <div class="eye">01 · The Basics</div>
+      <h2 style="margin-bottom:14px">What Is<br><span class="teal">Collateral?</span></h2>
+      <p class="big" style="margin-bottom:20px">You borrow money.<br>The lender wants a <strong style="color:var(--white)">backup plan.</strong></p>
+      <div class="fact" style="margin-bottom:16px">That backup — the asset you pledge — is <strong>collateral.</strong></div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="gb" style="padding:12px 16px;display:flex;gap:12px;align-items:center">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="var(--teal)" stroke-width="2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/><rect x="9" y="14" width="6" height="7"/></svg>
+          <div><p style="font-size:clamp(12px,1.8vw,14px);font-weight:700">Home Loan → House is collateral</p></div>
+        </div>
+        <div class="gb" style="padding:12px 16px;display:flex;gap:12px;align-items:center">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="var(--gold)" stroke-width="2"><rect x="1" y="8" width="22" height="10" rx="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+          <div><p style="font-size:clamp(12px,1.8vw,14px);font-weight:700">Car Loan → Car is collateral</p></div>
+        </div>
+        <div class="gb" style="padding:12px 16px;display:flex;gap:12px;align-items:center">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="var(--green)" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M7 8h10M7 12h6"/></svg>
+          <div><p style="font-size:clamp(12px,1.8vw,14px);font-weight:700">Business Loan → Equipment pledged</p></div>
+        </div>
+      </div>
+    </div>
+    <!-- Vault illustration -->
+    <div style="border-radius:18px;overflow:hidden;height:clamp(260px,42vh,390px);background:linear-gradient(135deg,#0d1435,#14214a)">
+      <svg viewBox="0 0 400 380" style="width:100%;height:100%">
+        <defs>
+          <radialGradient id="vg"><stop offset="0%" stop-color="#1A3580"/><stop offset="100%" stop-color="#060917"/></radialGradient>
+          <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F5A623"/><stop offset="100%" stop-color="#C87D0A"/></linearGradient>
+          <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a5568"/><stop offset="100%" stop-color="#2d3748"/></linearGradient>
+        </defs>
+        <rect width="400" height="380" fill="url(#vg)"/>
+        <rect x="80" y="55" width="240" height="250" rx="18" fill="#1e293b" stroke="#F5A623" stroke-width="1.5" opacity=".6"/>
+        <rect x="88" y="63" width="224" height="234" rx="14" fill="#0f172a"/>
+        <circle cx="200" cy="190" r="92" fill="none" stroke="url(#sg)" stroke-width="14"/>
+        <circle cx="200" cy="190" r="76" fill="#1e293b" stroke="#F5A623" stroke-width=".8" opacity=".5"/>
+        <line x1="200" y1="102" x2="200" y2="278" stroke="#334155" stroke-width="2.5"/><line x1="108" y1="190" x2="292" y2="190" stroke="#334155" stroke-width="2.5"/>
+        <line x1="145" y1="135" x2="255" y2="245" stroke="#334155" stroke-width="2"/><line x1="255" y1="135" x2="145" y2="245" stroke="#334155" stroke-width="2"/>
+        <circle cx="200" cy="190" r="34" fill="url(#gg)"/>
+        <circle cx="200" cy="190" r="24" fill="#0f172a" stroke="#F5A623" stroke-width=".8"/>
+        <circle cx="200" cy="190" r="6" fill="#F5A623"/>
+        <line x1="200" y1="190" x2="216" y2="170" stroke="#F5A623" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="166" y="86" width="14" height="22" rx="4" fill="url(#gg)"/>
+        <rect x="166" y="252" width="14" height="22" rx="4" fill="url(#gg)"/>
+        <rect x="86" y="183" width="22" height="14" rx="4" fill="url(#gg)"/>
+        <rect x="292" y="183" width="22" height="14" rx="4" fill="url(#gg)"/>
+        <text x="200" y="348" text-anchor="middle" font-family="Space Grotesk" font-size="10" fill="#00D4C8" opacity=".8" letter-spacing="3">COLLATERAL VAULT</text>
+        <polyline points="90,340 120,330 150,334 180,322 210,316 240,324 270,310 300,304 330,308" fill="none" stroke="#00D4C8" stroke-width="1.5" opacity=".6"/>
+        <circle cx="330" cy="308" r="3" fill="#00D4C8" opacity=".8"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- S2: WHY -->
+<div class="slide" id="s2" data-label="Why Collateral?">
+  <div style="max-width:min(920px,96vw);width:100%;text-align:center">
+    <div class="eye">02 · The Point</div>
+    <h2 style="margin-bottom:10px">Why Does It <span class="gold">Exist?</span></h2>
+    <p class="big" style="margin-bottom:clamp(20px,3vw,36px)">Because trust alone cannot move billions of rands.</p>
+    <div class="g4">
+      <div class="card" style="text-align:center">
+        <svg viewBox="0 0 70 70" width="56" height="56" style="margin:0 auto 10px"><polygon points="35,8 64,62 6,62" fill="none" stroke="var(--red)" stroke-width="2"/><line x1="35" y1="24" x2="35" y2="44" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/><circle cx="35" cy="52" r="3" fill="var(--red)"/></svg>
+        <h3 style="font-size:clamp(1rem,2vw,1.2rem);margin-bottom:5px">Cuts Risk</h3>
+        <p style="font-size:clamp(11px,1.6vw,13px)">Lender keeps asset if deal fails</p>
+      </div>
+      <div class="card" style="text-align:center">
+        <svg viewBox="0 0 70 70" width="56" height="56" style="margin:0 auto 10px"><path d="M35 12C24 8,14 16,14 28C14 44 35 58 35 58S56 44 56 28C56 16 46 8 35 12Z" fill="none" stroke="var(--green)" stroke-width="2"/><polyline points="24,30 32,38 46,24" stroke="var(--green)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+        <h3 style="font-size:clamp(1rem,2vw,1.2rem);margin-bottom:5px">Builds Trust</h3>
+        <p style="font-size:clamp(11px,1.6vw,13px)">Enables deals between strangers</p>
+      </div>
+      <div class="card" style="text-align:center">
+        <svg viewBox="0 0 70 70" width="56" height="56" style="margin:0 auto 10px"><circle cx="35" cy="35" r="22" fill="none" stroke="var(--gold)" stroke-width="2"/><text x="35" y="41" text-anchor="middle" font-size="20" font-weight="700" fill="var(--gold)" font-family="sans-serif">R</text><line x1="35" y1="13" x2="35" y2="8" stroke="var(--gold)" stroke-width="2"/><line x1="35" y1="62" x2="35" y2="57" stroke="var(--gold)" stroke-width="2"/></svg>
+        <h3 style="font-size:clamp(1rem,2vw,1.2rem);margin-bottom:5px">Lower Rates</h3>
+        <p style="font-size:clamp(11px,1.6vw,13px)">Less risk = cheaper borrowing</p>
+      </div>
+      <div class="card" style="text-align:center">
+        <svg viewBox="0 0 70 70" width="56" height="56" style="margin:0 auto 10px"><circle cx="35" cy="35" r="22" fill="none" stroke="var(--teal)" stroke-width="2"/><ellipse cx="35" cy="35" rx="10" ry="22" fill="none" stroke="var(--teal)" stroke-width="1.2"/><line x1="13" y1="35" x2="57" y2="35" stroke="var(--teal)" stroke-width="1.2"/><line x1="17" y1="22" x2="53" y2="22" stroke="var(--teal)" stroke-width="1" opacity=".6"/><line x1="17" y1="48" x2="53" y2="48" stroke="var(--teal)" stroke-width="1" opacity=".6"/></svg>
+        <h3 style="font-size:clamp(1rem,2vw,1.2rem);margin-bottom:5px">Stabilises Markets</h3>
+        <p style="font-size:clamp(11px,1.6vw,13px)">Global finance runs on it</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S3: OTC + MARGIN CALLS -->
+<div class="slide" id="s3" data-label="OTC & Margin Calls">
+  <div style="max-width:min(940px,96vw);width:100%">
+    <div class="eye">03 · The Real Work</div>
+    <h2 style="margin-bottom:20px">OTC Deals &<br><span class="red">Margin Calls</span></h2>
+    <div class="g3">
+      <div class="card">
+        <svg viewBox="0 0 90 65" width="72" height="52" style="margin-bottom:10px"><circle cx="22" cy="32" r="14" fill="var(--navy3)" stroke="var(--teal)" stroke-width="1.5"/><circle cx="68" cy="32" r="14" fill="var(--navy3)" stroke="var(--gold)" stroke-width="1.5"/><text x="22" y="36" text-anchor="middle" font-size="11" fill="var(--teal)" font-family="sans-serif">A</text><text x="68" y="36" text-anchor="middle" font-size="11" fill="var(--gold)" font-family="sans-serif">B</text><line x1="36" y1="32" x2="54" y2="32" stroke="var(--white)" stroke-width="1.5" opacity=".4"/><path d="M50,28 L56,32 L50,36" fill="none" stroke="var(--white)" stroke-width="1.5" opacity=".4"/></svg>
+        <h3 style="font-size:clamp(1rem,2vw,1.2rem);margin-bottom:7px">OTC Deals</h3>
+        <p style="font-size:clamp(11px,1.6vw,13px)">Private contract between two parties. No exchange. Both post collateral as proof they'll pay.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 90 65" width="72" height="52" style="margin-bottom:10px"><path d="M15,58 A28,28 0 0,1 75,58" fill="none" stroke="var(--navy3)" stroke-width="7" stroke-linecap="round"/><path d="M15,58 A28,28 0 0,1 75,58" fill="none" stroke="var(--gold)" stroke-width="7" stroke-linecap="round" stroke-dasharray="70,20" opacity=".8"/><line x1="45" y1="58" x2="45" y2="26" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round"/><circle cx="45" cy="58" r="4" fill="var(--red)"/><text x="45" y="72" text-anchor="middle" font-size="9" fill="var(--gold)" font-family="Space Grotesk">EXPOSURE</text></svg>
+        <h3 style="font-size:clamp(1rem,2vw,1.2rem);margin-bottom:7px">Exposure</h3>
+        <p style="font-size:clamp(11px,1.6vw,13px)">How much you lose if the other side fails. I measure this every single day.</p>
+      </div>
+      <div class="card" style="border-color:rgba(255,77,109,.3)">
+        <svg viewBox="0 0 90 65" width="72" height="52" style="margin-bottom:10px"><rect x="28" y="10" width="34" height="45" rx="6" fill="var(--navy3)" stroke="var(--red)" stroke-width="1.5"/><circle cx="45" cy="48" r="4" fill="none" stroke="var(--red)" stroke-width="1.5"/><line x1="39" y1="18" x2="51" y2="18" stroke="var(--red)" stroke-width="2" stroke-linecap="round" opacity=".6"/><path d="M66,18 Q74,26 74,35 Q74,44 66,52" fill="none" stroke="var(--red)" stroke-width="1.5" stroke-linecap="round" opacity=".7"/><path d="M72,14 Q83,25 83,35 Q83,45 72,56" fill="none" stroke="var(--red)" stroke-width="1" stroke-linecap="round" opacity=".3"/></svg>
+        <h3 style="font-size:clamp(1rem,2vw,1.2rem);margin-bottom:7px;color:var(--red)">Margin Call</h3>
+        <p style="font-size:clamp(11px,1.6vw,13px)">"Your collateral dropped. Top it up <strong style="color:var(--red)">NOW.</strong>" I send and track these every day.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S4: 2008 JENGA GAME -->
+<div class="slide" id="s4" data-label="2008 Crash Game">
+  <div style="display:grid;grid-template-columns:1fr auto;gap:clamp(16px,3vw,36px);align-items:start;max-width:min(1020px,96vw);width:100%">
+    <div style="min-width:0">
+      <div class="eye">04 · Interactive · Born This Year</div>
+      <h2 style="margin-bottom:6px">The <span class="red">2008</span> Crash</h2>
+      <p style="font-size:clamp(12px,1.7vw,14px);color:var(--muted);margin-bottom:14px">The year you were born, global finance nearly collapsed.</p>
+
+      <div id="jmode" style="margin-bottom:14px">
+        <p style="font-size:clamp(13px,1.8vw,15px);font-weight:700;margin-bottom:8px;color:var(--white)">Choose mode:</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btns" onclick="startJenga(1)">1 Player</button>
+          <button class="btn btns btng" onclick="startJenga(2)">2 Players</button>
+        </div>
+        <p style="font-size:11px;color:var(--muted);margin-top:7px">Drag to rotate tower · Pull blocks to reveal what went wrong</p>
+      </div>
+
+      <div id="jstatus" style="display:none;margin-bottom:12px">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <div id="p1badge" style="display:flex;align-items:center;gap:7px;padding:6px 14px;border-radius:50px;background:rgba(0,212,200,.12);border:1.5px solid var(--teal);color:var(--teal);font-size:12px;font-weight:700">P1: <span id="p1s">0</span></div>
+          <div id="p2badge" style="display:none;align-items:center;gap:7px;padding:6px 14px;border-radius:50px;background:rgba(245,166,35,.12);border:1.5px solid var(--gold);color:var(--gold);font-size:12px;font-weight:700">P2: <span id="p2s">0</span></div>
+          <div id="turnlbl" style="font-size:12px;color:var(--muted)"></div>
+        </div>
+      </div>
+
+      <div id="jinfo" class="gb" style="padding:14px 16px;min-height:80px;font-size:clamp(12px,1.7vw,14px);line-height:1.6;color:var(--white)">
+        Select a mode to start. Pull blocks from the bottom to learn what caused the crash.
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap">
+        <button class="btn btns btnr" onclick="resetJenga()">Reset</button>
+        <span style="font-size:clamp(12px,1.7vw,14px);color:var(--muted)">Removed: <span id="jcount" style="color:var(--red);font-weight:700">0</span>/6</span>
+      </div>
+      <div id="jwinner" style="display:none;margin-top:12px;padding:12px 16px;border-radius:12px;background:rgba(245,166,35,.1);border:1px solid var(--gold);text-align:center">
+        <p id="jwintext" style="font-weight:700;color:var(--gold);font-size:clamp(14px,2vw,16px)"></p>
+      </div>
+      <div id="jcollapse" style="display:none;margin-top:12px;padding:12px 16px;border-radius:12px;background:rgba(255,77,109,.1);border:1px solid var(--red);text-align:center">
+        <p style="color:var(--red);font-weight:700;font-size:clamp(13px,1.8vw,15px)">SYSTEM COLLAPSE</p>
+        <p style="font-size:11px;color:var(--muted);margin-top:3px">This is exactly what happened in September 2008.</p>
+      </div>
+    </div>
+
+    <!-- 3D JENGA TOWER -->
+    <div style="display:flex;flex-direction:column;align-items:center">
+      <div id="jenga-container">
+        <div id="jenga-scene">
+          <div id="jenga-stack"></div>
+        </div>
+      </div>
+      <p id="jenga-rotate-hint" style="font-size:10px;color:var(--muted);margin-top:6px">Drag to rotate · Click block to pull</p>
+    </div>
+  </div>
+</div>
+
+<!-- S5: CRISIS TIMELINE -->
+<div class="slide" id="s5" data-label="Crisis Timeline">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,40px);align-items:start;max-width:min(980px,96vw);width:100%">
+    <div>
+      <div class="eye">05 · The Full Story</div>
+      <h2 style="margin-bottom:18px">How It All<br><span class="red">Fell Apart</span></h2>
+      <div class="tl" id="ctl">
+        <div class="tli"><div class="tldot" style="background:var(--green)"></div><h4>2003–06: Easy money</h4><p>US banks gave loans to anyone. "House prices only go up."</p></div>
+        <div class="tli"><div class="tldot" style="background:var(--gold)"></div><h4>2007: Cracks appear</h4><p>Defaults rise. Bad loans hidden inside complex products.</p></div>
+        <div class="tli"><div class="tldot" style="background:var(--red)"></div><h4>Sep 2008: Lehman falls</h4><p>$600 billion gone. Collateral worthless. Banks freeze.</p></div>
+        <div class="tli"><div class="tldot" style="background:var(--red)"></div><h4>2008–09: Global recession</h4><p>SA economy shrank. Jobs lost. Rand weakened.</p></div>
+        <div class="tli"><div class="tldot" style="background:var(--teal)"></div><h4>Post-2010: New rules</h4><p>Collateral management becomes mandatory. <strong style="color:var(--teal)">Thousands of analyst jobs created.</strong></p></div>
+      </div>
+    </div>
+    <!-- Crash chart illustration -->
+    <div style="border-radius:18px;overflow:hidden;height:clamp(250px,42vh,380px);background:linear-gradient(160deg,#200a0a,#06091f)">
+      <svg viewBox="0 0 400 380" style="width:100%;height:100%">
+        <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF4D6D" stop-opacity=".3"/><stop offset="100%" stop-color="#FF4D6D" stop-opacity="0"/></linearGradient></defs>
+        <rect width="400" height="380" fill="#0a0612"/>
+        <line x1="40" y1="300" x2="380" y2="300" stroke="#1a0a0e" stroke-width="1.5"/>
+        <line x1="40" y1="50" x2="40" y2="300" stroke="#1a0a0e" stroke-width="1.5"/>
+        <line x1="40" y1="200" x2="380" y2="200" stroke="#1a0a0e" stroke-width=".6" stroke-dasharray="4,4" opacity=".5"/>
+        <line x1="40" y1="150" x2="380" y2="150" stroke="#1a0a0e" stroke-width=".6" stroke-dasharray="4,4" opacity=".5"/>
+        <path d="M40,120 L90,100 L140,85 L190,90 L240,80 L265,75 L280,100 L295,160 L310,220 L325,265 L345,285 L370,296 L380,300 L380,300 L40,300Z" fill="url(#cg)"/>
+        <polyline points="40,120 90,100 140,85 190,90 240,80 265,75 280,100 295,160 310,220 325,265 345,285 370,296 380,300" fill="none" stroke="#FF4D6D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="310,220 325,215 340,200 355,185 370,172 385,160" fill="none" stroke="#2ECC71" stroke-width="1.5" stroke-dasharray="5,3" opacity=".7"/>
+        <line x1="278" y1="70" x2="278" y2="300" stroke="#FF4D6D" stroke-width="1" stroke-dasharray="3,3" opacity=".5"/>
+        <rect x="246" y="55" width="80" height="18" rx="4" fill="rgba(255,77,109,.2)" stroke="#FF4D6D" stroke-width="1"/>
+        <text x="286" y="67" text-anchor="middle" font-size="9" fill="#FF4D6D" font-family="Space Grotesk" font-weight="700">LEHMAN 2008</text>
+        <text x="55" y="318" font-size="9" fill="#553020" font-family="Space Grotesk">2003</text>
+        <text x="170" y="318" font-size="9" fill="#553020" font-family="Space Grotesk">2007</text>
+        <text x="265" y="318" font-size="9" fill="#553020" font-family="Space Grotesk">2008</text>
+        <text x="340" y="318" font-size="9" fill="#553020" font-family="Space Grotesk">2010</text>
+        <text x="200" y="358" text-anchor="middle" font-family="Syne" font-size="14" font-weight="800" fill="#FF4D6D" opacity=".35" letter-spacing="3">THE CRASH</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- S6: SA QUIZ -->
+<div class="slide" id="s6" data-label="SA Impact Quiz">
+  <div style="max-width:min(720px,96vw);width:100%">
+    <div class="eye">06 · Your Turn</div>
+    <h2 style="margin-bottom:8px">Impact on <span class="gold">South Africa</span></h2>
+    <p class="big" style="margin-bottom:22px">3 questions. How sharp are you?</p>
+    <div id="qc"></div>
+    <div style="margin-top:12px;display:flex;gap:14px;align-items:center">
+      <span style="font-size:clamp(13px,1.8vw,15px);color:var(--muted)">Score: <span id="qs" style="color:var(--gold);font-weight:700">0</span>/<span id="qt">3</span></span>
+      <button class="btn btns" onclick="nq()" id="nqb" style="display:none">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- S7: CAREER PATHS -->
+<div class="slide" id="s7" data-label="Career Paths">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,40px);align-items:center;max-width:min(980px,96vw);width:100%">
+    <div>
+      <div class="eye">07 · Your Future</div>
+      <h2 style="margin-bottom:18px">Career<br><span class="teal">Paths</span></h2>
+      <div class="step"><div class="snum" style="background:rgba(0,212,200,.2);color:var(--teal)">1</div><div class="sinfo"><h4>Collateral Analyst</h4><p>Entry level · Margin calls · Track positions</p></div></div>
+      <div style="text-align:center;font-size:clamp(14px,2vw,18px);color:var(--muted);margin:3px 0">↓</div>
+      <div class="step"><div class="snum" style="background:rgba(245,166,35,.2);color:var(--gold)">2</div><div class="sinfo"><h4>Senior Analyst / Lead</h4><p>3–5 years · Manage portfolios · Lead team</p></div></div>
+      <div style="text-align:center;font-size:clamp(14px,2vw,18px);color:var(--muted);margin:3px 0">↓</div>
+      <div class="step"><div class="snum" style="background:rgba(46,204,113,.2);color:var(--green)">3</div><div class="sinfo"><h4>Manager / Director</h4><p>8–12 years · Oversee entire strategy</p></div></div>
+      <div style="text-align:center;font-size:clamp(14px,2vw,18px);color:var(--muted);margin:3px 0">↓</div>
+      <div class="step"><div class="snum" style="background:rgba(255,77,109,.2);color:var(--red)">4</div><div class="sinfo"><h4>CRO / CFO</h4><p>Many senior executives started right here</p></div></div>
+    </div>
+    <!-- Career network SVG -->
+    <div style="border-radius:18px;overflow:hidden;height:clamp(260px,42vh,380px);background:linear-gradient(135deg,#06091f,#0d1a3a)">
+      <svg viewBox="0 0 400 380" style="width:100%;height:100%">
+        <rect width="400" height="380" fill="#060916"/>
+        <line x1="200" y1="190" x2="100" y2="100" stroke="#00D4C8" stroke-width="1" opacity=".4" stroke-dasharray="4,4"/>
+        <line x1="200" y1="190" x2="300" y2="100" stroke="#00D4C8" stroke-width="1" opacity=".4" stroke-dasharray="4,4"/>
+        <line x1="200" y1="190" x2="100" y2="280" stroke="#F5A623" stroke-width="1" opacity=".4" stroke-dasharray="4,4"/>
+        <line x1="200" y1="190" x2="300" y2="280" stroke="#F5A623" stroke-width="1" opacity=".4" stroke-dasharray="4,4"/>
+        <line x1="200" y1="190" x2="55" y2="190" stroke="#2ECC71" stroke-width="1" opacity=".4" stroke-dasharray="4,4"/>
+        <line x1="200" y1="190" x2="345" y2="190" stroke="#2ECC71" stroke-width="1" opacity=".4" stroke-dasharray="4,4"/>
+        <line x1="200" y1="190" x2="200" y2="58" stroke="#FF4D6D" stroke-width="1" opacity=".4" stroke-dasharray="4,4"/>
+        <line x1="200" y1="190" x2="200" y2="330" stroke="#8B77E8" stroke-width="1" opacity=".4" stroke-dasharray="4,4"/>
+        <circle cx="200" cy="190" r="30" fill="#0d1a3a" stroke="#F5A623" stroke-width="2"/>
+        <text x="200" y="186" text-anchor="middle" font-size="9" font-weight="700" fill="#F5A623" font-family="Space Grotesk">COLLATERAL</text>
+        <text x="200" y="198" text-anchor="middle" font-size="9" font-weight="700" fill="#F5A623" font-family="Space Grotesk">ANALYST</text>
+        <circle cx="100" cy="100" r="22" fill="#061620" stroke="#00D4C8" stroke-width="1.5"/><text x="100" y="104" text-anchor="middle" font-size="8" fill="#00D4C8" font-family="Space Grotesk">TRADING</text>
+        <circle cx="300" cy="100" r="22" fill="#061620" stroke="#00D4C8" stroke-width="1.5"/><text x="300" y="97" text-anchor="middle" font-size="8" fill="#00D4C8" font-family="Space Grotesk">RISK</text><text x="300" y="108" text-anchor="middle" font-size="8" fill="#00D4C8" font-family="Space Grotesk">MGT</text>
+        <circle cx="100" cy="280" r="22" fill="#061620" stroke="#F5A623" stroke-width="1.5"/><text x="100" y="284" text-anchor="middle" font-size="8" fill="#F5A623" font-family="Space Grotesk">BANKING</text>
+        <circle cx="300" cy="280" r="22" fill="#061620" stroke="#F5A623" stroke-width="1.5"/><text x="300" y="277" text-anchor="middle" font-size="8" fill="#F5A623" font-family="Space Grotesk">COMPLI-</text><text x="300" y="288" text-anchor="middle" font-size="8" fill="#F5A623" font-family="Space Grotesk">ANCE</text>
+        <circle cx="55" cy="190" r="20" fill="#061620" stroke="#2ECC71" stroke-width="1.5"/><text x="55" y="194" text-anchor="middle" font-size="7" fill="#2ECC71" font-family="Space Grotesk">TREASURY</text>
+        <circle cx="345" cy="190" r="20" fill="#061620" stroke="#2ECC71" stroke-width="1.5"/><text x="345" y="187" text-anchor="middle" font-size="7" fill="#2ECC71" font-family="Space Grotesk">STRUCT.</text><text x="345" y="196" text-anchor="middle" font-size="7" fill="#2ECC71" font-family="Space Grotesk">FINANCE</text>
+        <circle cx="200" cy="58" r="22" fill="#061620" stroke="#FF4D6D" stroke-width="1.5"/><text x="200" y="54" text-anchor="middle" font-size="8" fill="#FF4D6D" font-family="Space Grotesk">CRO /</text><text x="200" y="65" text-anchor="middle" font-size="8" fill="#FF4D6D" font-family="Space Grotesk">CFO</text>
+        <circle cx="200" cy="330" r="20" fill="#061620" stroke="#8B77E8" stroke-width="1.5"/><text x="200" y="334" text-anchor="middle" font-size="7" fill="#8B77E8" font-family="Space Grotesk">REGULATOR</text>
+        <circle cx="200" cy="190" r="40" fill="none" stroke="#F5A623" stroke-width=".7" opacity=".25"/>
+        <circle cx="200" cy="190" r="54" fill="none" stroke="#F5A623" stroke-width=".4" opacity=".12"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- S8: STUDY & SALARY -->
+<div class="slide" id="s8" data-label="Study & Salary">
+  <div style="max-width:min(980px,96vw);width:100%">
+    <div class="eye">08 · The Path There</div>
+    <h2 style="margin-bottom:20px">Study &<br><span class="gold">What It Pays</span></h2>
+    <div class="g2">
+      <div>
+        <p style="font-size:clamp(11px,1.5vw,13px);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:10px">Best degrees</p>
+        <div class="step" style="border-color:rgba(0,212,200,.3)"><div class="snum" style="background:rgba(0,212,200,.2);color:var(--teal)">1</div><div class="sinfo"><h4>BCom Finance / Accounting</h4><p>Wits · UCT · Stellenbosch · UP · UJ</p></div></div>
+        <div class="step"><div class="snum" style="background:rgba(245,166,35,.2);color:var(--gold)">2</div><div class="sinfo"><h4>BSc Mathematics / Statistics</h4><p>Quantitative analysis roles</p></div></div>
+        <div class="step"><div class="snum" style="background:rgba(46,204,113,.2);color:var(--green)">3</div><div class="sinfo"><h4>BSc Computer Science</h4><p>Finance tech is the fastest growing sector</p></div></div>
+        <div class="fact" style="margin-top:14px;font-size:clamp(13px,1.8vw,15px)">Matric: <strong>Pure Maths</strong> is non-negotiable.</div>
+      </div>
+      <div>
+        <p style="font-size:clamp(11px,1.5vw,13px);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:10px">Annual salary (SA)</p>
+        <div id="sbars">
+          <div class="sb"><div class="sb-lbl"><span>Junior (0–2 yrs)</span><span style="color:var(--teal)">R250k–R450k</span></div><div class="sb-track"><div class="sb-fill" style="background:var(--teal)" data-w="30"></div></div></div>
+          <div class="sb"><div class="sb-lbl"><span>Mid-Level (3–5)</span><span style="color:var(--teal)">R500k–R800k</span></div><div class="sb-track"><div class="sb-fill" style="background:var(--teal)" data-w="52"></div></div></div>
+          <div class="sb"><div class="sb-lbl"><span>Senior (6–9)</span><span style="color:var(--gold)">R900k–R1.4m</span></div><div class="sb-track"><div class="sb-fill" style="background:var(--gold)" data-w="70"></div></div></div>
+          <div class="sb"><div class="sb-lbl"><span>Director</span><span style="color:var(--gold)">R1.5m–R2.5m+</span></div><div class="sb-track"><div class="sb-fill" style="background:var(--gold)" data-w="88"></div></div></div>
+          <div class="sb"><div class="sb-lbl"><span>London / NY</span><span style="color:var(--red)">£70k–£150k+</span></div><div class="sb-track"><div class="sb-fill" style="background:linear-gradient(90deg,var(--gold),var(--red))" data-w="100"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S9: FUTURE -->
+<div class="slide" id="s9" data-label="Future of Collateral">
+  <div style="max-width:min(900px,96vw);width:100%">
+    <div class="eye">09 · What's Next</div>
+    <h2 style="margin-bottom:20px">The <span class="teal">Future</span><br>Is Being Built <span class="gold">Now</span></h2>
+    <div class="g4">
+      <div class="card" style="border-color:rgba(0,212,200,.3)">
+        <svg viewBox="0 0 70 65" width="56" height="52" style="margin-bottom:10px"><circle cx="35" cy="32" r="20" fill="none" stroke="var(--teal)" stroke-width="1.5"/><path d="M22,24 Q26,20 30,24 Q34,20 38,24 Q42,20 46,24" stroke="var(--teal)" stroke-width="1.1" fill="none" opacity=".8"/><path d="M22,32 Q26,28 30,32 Q34,28 38,32 Q42,28 46,32" stroke="var(--teal)" stroke-width="1.1" fill="none" opacity=".8"/><path d="M22,40 Q26,36 30,40 Q34,36 38,40 Q42,36 46,40" stroke="var(--teal)" stroke-width="1.1" fill="none" opacity=".7"/><line x1="15" y1="32" x2="11" y2="32" stroke="var(--teal)" stroke-width="1.5"/><line x1="55" y1="32" x2="59" y2="32" stroke="var(--teal)" stroke-width="1.5"/><circle cx="11" cy="32" r="3" fill="var(--teal)"/><circle cx="59" cy="32" r="3" fill="var(--teal)"/></svg>
+        <h3 style="font-size:clamp(.95rem,1.8vw,1.1rem);margin-bottom:5px;color:var(--teal)">AI</h3>
+        <p style="font-size:clamp(11px,1.5vw,13px)">Routine tasks automated. Judgment still human.</p>
+      </div>
+      <div class="card" style="border-color:rgba(245,166,35,.3)">
+        <svg viewBox="0 0 70 65" width="56" height="52" style="margin-bottom:10px"><rect x="6" y="26" width="16" height="13" rx="3" fill="none" stroke="var(--gold)" stroke-width="1.5"/><rect x="27" y="26" width="16" height="13" rx="3" fill="none" stroke="var(--gold)" stroke-width="1.5"/><rect x="48" y="26" width="16" height="13" rx="3" fill="none" stroke="var(--gold)" stroke-width="1.5"/><line x1="22" y1="32.5" x2="27" y2="32.5" stroke="var(--gold)" stroke-width="2"/><line x1="43" y1="32.5" x2="48" y2="32.5" stroke="var(--gold)" stroke-width="2"/><text x="14" y="36" text-anchor="middle" font-size="7" fill="var(--gold)" font-family="sans-serif">B</text><text x="35" y="36" text-anchor="middle" font-size="7" fill="var(--gold)" font-family="sans-serif">B</text><text x="56" y="36" text-anchor="middle" font-size="7" fill="var(--gold)" font-family="sans-serif">B</text><text x="35" y="55" text-anchor="middle" font-size="7" fill="var(--gold)" font-family="Space Grotesk">BLOCKCHAIN</text></svg>
+        <h3 style="font-size:clamp(.95rem,1.8vw,1.1rem);margin-bottom:5px;color:var(--gold)">Blockchain</h3>
+        <p style="font-size:clamp(11px,1.5vw,13px)">Smart contracts auto-enforce collateral deals.</p>
+      </div>
+      <div class="card" style="border-color:rgba(46,204,113,.3)">
+        <svg viewBox="0 0 70 65" width="56" height="52" style="margin-bottom:10px"><path d="M35,8 C28,8 16,15 14,27 C12,39 18,52 28,59 C32,62 38,63 42,59 C52,53 58,40 56,28 C54,18 46,8 35,8Z" fill="none" stroke="var(--green)" stroke-width="1.8"/><circle cx="35" cy="34" r="3" fill="var(--green)" opacity=".8"/><circle cx="26" cy="44" r="2.5" fill="var(--green)" opacity=".6"/><circle cx="44" cy="28" r="2.5" fill="var(--green)" opacity=".6"/><line x1="35" y1="34" x2="26" y2="44" stroke="var(--green)" stroke-width=".9" stroke-dasharray="2,2"/><line x1="35" y1="34" x2="44" y2="28" stroke="var(--green)" stroke-width=".9" stroke-dasharray="2,2"/></svg>
+        <h3 style="font-size:clamp(.95rem,1.8vw,1.1rem);margin-bottom:5px;color:var(--green)">Africa Rising</h3>
+        <p style="font-size:clamp(11px,1.5vw,13px)">Growing markets continent-wide. Massive opportunity.</p>
+      </div>
+      <div class="card" style="border-color:rgba(255,77,109,.3)">
+        <svg viewBox="0 0 70 65" width="56" height="52" style="margin-bottom:10px"><circle cx="35" cy="32" r="22" fill="none" stroke="var(--red)" stroke-width="1.5"/><text x="35" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="var(--red)" font-family="sans-serif">R</text><text x="35" y="42" text-anchor="middle" font-size="8" fill="var(--red)" font-family="Space Grotesk">DIGITAL</text><text x="12" y="18" font-size="7" fill="var(--red)" opacity=".4" font-family="monospace">10</text><text x="52" y="18" font-size="7" fill="var(--red)" opacity=".4" font-family="monospace">01</text></svg>
+        <h3 style="font-size:clamp(.95rem,1.8vw,1.1rem);margin-bottom:5px;color:var(--red)">Digital Rand</h3>
+        <p style="font-size:clamp(11px,1.5vw,13px)">SARB exploring CBDC. Collateral will need rethinking.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S10: FINAL QUIZ -->
+<div class="slide" id="s10" data-label="Final Challenge">
+  <div style="max-width:min(720px,96vw);width:100%;text-align:center">
+    <div class="eye">Final · Boss Round</div>
+    <h2 style="margin-bottom:8px">The <span class="gold">Challenge</span></h2>
+    <p class="big" style="margin-bottom:22px">5 questions. Prove you listened.</p>
+    <div id="fqc"></div>
+    <div style="display:flex;gap:14px;justify-content:center;align-items:center;margin-top:12px;flex-wrap:wrap">
+      <div style="font-size:clamp(13px,1.8vw,15px);color:var(--muted)">Score: <span id="fqs" style="color:var(--gold);font-weight:700;font-size:clamp(16px,2.5vw,22px)">0</span>/<span id="fqt">5</span></div>
+      <button class="btn btns" onclick="nfq()" id="nfqb" style="display:none">Next →</button>
+      <button class="btn btns btng" onclick="showFR()" id="frb" style="display:none">My Result</button>
+    </div>
+    <div id="frp" style="display:none;margin-top:18px"></div>
+  </div>
+</div>
+
+<!-- S11: THANK YOU -->
+<div class="slide" id="s11" data-label="Thank You">
+  <div style="text-align:center;max-width:min(800px,96vw)">
+    <div style="margin:0 auto 18px;width:clamp(60px,10vw,80px);height:clamp(60px,10vw,80px)">
+      <svg viewBox="0 0 100 100" style="width:100%;height:100%">
+        <defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#007A4D"/><stop offset="33%" stop-color="#FFB612"/><stop offset="66%" stop-color="#DE3831"/><stop offset="100%" stop-color="#002395"/></linearGradient></defs>
+        <path d="M50,5C30,5 10,20 8,40C5,60 12,75 30,85C38,90 45,92 50,92C55,92 62,90 70,85C88,75 95,60 92,40C90,20 70,5 50,5Z" fill="none" stroke="url(#fl)" stroke-width="3" opacity=".9"/>
+        <text x="50" y="56" text-anchor="middle" font-size="26" font-family="Syne" font-weight="800" fill="var(--gold)">SA</text>
+      </svg>
+    </div>
+    <div class="eye" style="margin-bottom:14px">Collateral Analyst · Impact Career Day 2026</div>
+    <h2 style="margin-bottom:14px">You Were <span class="gold">Born</span> Into<br>This Story</h2>
+    <p class="big" style="max-width:480px;margin:0 auto 24px">The 2008 crisis. The rules it created.<br><strong style="color:var(--teal)">Your generation will build what comes next.</strong></p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:24px">
+      <div class="gb" style="padding:clamp(12px,2vw,16px) clamp(16px,3vw,22px);text-align:center"><p style="font-size:11px;color:var(--muted)">Come talk to me</p><p style="font-size:clamp(12px,1.8vw,14px);font-weight:700;color:var(--teal)">Any questions</p></div>
+      <div class="gb" style="padding:clamp(12px,2vw,16px) clamp(16px,3vw,22px);text-align:center"><p style="font-size:11px;color:var(--muted)">Take the one-pager</p><p style="font-size:clamp(12px,1.8vw,14px);font-weight:700;color:var(--gold)">Printed infographic</p></div>
+      <div class="gb" style="padding:clamp(12px,2vw,16px) clamp(16px,3vw,22px);text-align:center"><p style="font-size:11px;color:var(--muted)">Internships & bursaries</p><p style="font-size:clamp(12px,1.8vw,14px);font-weight:700;color:var(--green)">Ask me how</p></div>
+    </div>
+    <h3 style="color:var(--teal);margin-bottom:5px">Thank You, Class of 2026!</h3>
+    <p style="font-size:clamp(12px,1.7vw,14px);color:var(--muted)">Onalerona Buang · Collateral Analyst</p>
+    <button class="btn btng" style="margin-top:20px" onclick="go(0)">Back to Start</button>
+  </div>
+</div>
+
+</div><!-- /app -->
+
+<script>
+/* ═══ STARFIELD ═══ */
+(()=>{
+  const c=document.getElementById('bg'),x=c.getContext('2d');
+  let S=[];
+  const resize=()=>{c.width=innerWidth;c.height=innerHeight;};
+  const make=()=>{S=[];for(let i=0;i<200;i++)S.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.4+.2,o:Math.random()*.5+.1,d:Math.random()*.015-.0075})};
+  const draw=()=>{
+    x.clearRect(0,0,c.width,c.height);
+    S.forEach(s=>{x.beginPath();x.arc(s.x,s.y,s.r,0,Math.PI*2);x.fillStyle=`rgba(240,244,255,${Math.max(.05,Math.min(.7,s.o))})`;x.fill();s.o+=s.d;if(s.o>.7||s.o<.06)s.d*=-1;});
+    requestAnimationFrame(draw);
+  };
+  addEventListener('resize',()=>{resize();make()});
+  resize();make();draw();
+})();
+
+/* ═══ SLIDES ═══ */
+const slides=[...document.querySelectorAll('.slide')];
+let cur=0;const tot=slides.length;
+const NAMES=slides.map(s=>s.dataset.label||'');
+
+function go(n){
+  slides[cur].classList.remove('active');
+  cur=Math.max(0,Math.min(tot-1,n));
+  slides[cur].classList.add('active');
+  updateUI();onEnter(cur);
+}
+function next(){go(cur+1)}
+function prev(){go(cur-1)}
+function updateUI(){
+  document.getElementById('prog').style.width=((cur+1)/tot*100)+'%';
+  document.getElementById('ctr').textContent=(cur+1)+'/'+tot;
+  document.getElementById('pprev').disabled=cur===0;
+  document.getElementById('pnext').disabled=cur===tot-1;
+  document.getElementById('slbl').textContent=NAMES[cur]||'';
+  document.querySelectorAll('#smenu button').forEach((b,i)=>b.classList.toggle('cur',i===cur));
+}
+function onEnter(n){
+  if(n===5)animTL();
+  if(n===8)animSalary();
+  if(n===6&&!qS)initQ();
+  if(n===10&&!fqS)initFQ();
+}
+
+/* TOUCH/SWIPE */
+let tx=0,ty=0;
+document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',e=>{
+  if(jengaDragging)return;
+  const dx=e.changedTouches[0].clientX-tx;
+  const dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>40){dx<0?next():prev();}
+},{passive:true});
+
+/* KEYBOARD */
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')next();
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp')prev();
+  if(e.key==='m'||e.key==='M')toggleMenu();
+  if(e.key==='Escape')document.getElementById('smenu').classList.remove('open');
+});
+
+/* MENU */
+const sm=document.getElementById('smenu');
+NAMES.forEach((name,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+name;b.onclick=()=>{go(i);sm.classList.remove('open')};sm.appendChild(b);});
+function toggleMenu(){sm.classList.toggle('open')}
+document.addEventListener('click',e=>{if(!e.target.closest('#smenu')&&!e.target.closest('#mbtn'))sm.classList.remove('open');});
+
+/* ═══ 3D JENGA ═══ */
+const jData=[
+  {label:'BAD LOANS',color:'#C0392B',dark:'#7B241C',info:'US banks gave mortgages to anyone — no income checks. "House prices always rise," they said. The loans were worthless from day one.'},
+  {label:'CDOs',color:'#E74C3C',dark:'#922B21',info:'Banks bundled thousands of bad loans into products called CDOs and sold them globally. SA banks bought some. The collateral inside? Worthless loans, beautifully packaged.'},
+  {label:'AAA RATINGS',color:'#E67E22',dark:'#935116',info:'Rating agencies rated toxic products AAA — the highest possible score. Why? The banks paid them. The biggest lie in financial history.'},
+  {label:'30× LEVERAGE',color:'#F39C12',dark:'#9A7D0A',info:'Banks borrowed 30 times their actual assets. R1 of real collateral holding R30 of debt. Fine going up. Catastrophic going down.'},
+  {label:'NO OVERSIGHT',color:'#27AE60',dark:'#1A7245',info:'Every major bank was exposed to every other. Nobody tracked total system exposure. Nobody knew how interconnected the disaster had become.'},
+  {label:'LEHMAN',color:'#00D4C8',dark:'#007A74',info:'September 2008 — Lehman Brothers collapsed. $600 billion gone overnight. Every bank froze. Margin calls cascaded. The tower fell. You were born that month.'},
+];
+
+let jMode=1,jRemoved=0,p1sc=0,p2sc=0,curP=1,jStarted=false,jengaDragging=false;
+let rotY=-20,rotX=10,lastMX=0,lastMY=0,isDragging=false;
+
+const BW=clamp3d(54,62,72); // block width
+const BD=12; // block depth  
+const BH=16; // block height
+const GAP=2;
+
+function clamp3d(a,b,c){return b} // use middle
+
+function buildJengaTower(){
+  const stack=document.getElementById('jenga-stack');
+  stack.innerHTML='';
+  jRemoved=0;
+  document.getElementById('jcount').textContent='0';
+  document.getElementById('jcollapse').style.display='none';
+  document.getElementById('jwinner').style.display='none';
+  document.getElementById('jinfo').innerHTML='Select a mode to start. Pull blocks from the bottom to learn what caused the crash.';
+
+  const TOTAL_LAYERS=6;
+  let yOffset=0;
+  for(let i=0;i<TOTAL_LAYERS;i++){
+    const row=document.createElement('div');
+    row.className='jrow '+(i%2===0?'even':'odd');
+    row.dataset.layer=i;
+    row.dataset.done='0';
+    
+    // Position row in stack
+    row.style.bottom=(yOffset)+'px';
+    row.style.left='50%';
+    row.style.transform=`translateX(-50%) translateZ(0) ${i%2===0?'rotateY(0deg)':'rotateY(90deg)'}`;
+    
+    const numBlocks=3;
+    const d=jData[i]||jData[0];
+    
+    for(let b=0;b<numBlocks;b++){
+      const bl=document.createElement('div');
+      bl.className='jbl';
+      bl.style.setProperty('--bw',BW+'px');
+      bl.style.setProperty('--bh',BH+'px');
+      bl.style.setProperty('--bd',BD+'px');
+      bl.dataset.layer=i;
+      bl.dataset.block=b;
+      
+      // 3D faces
+      const top=document.createElement('div');
+      top.className='jbl-face jbl-top';
+      top.style.background=d.color;
+      top.style.color='rgba(0,0,0,0.7)';
+      if(b===1)top.textContent=d.label;
+
+      const front=document.createElement('div');
+      front.className='jbl-face jbl-front';
+      front.style.background=d.dark;
+      front.style.width=BW+'px';
+      front.style.height=BD+'px';
+
+      const back=document.createElement('div');
+      back.className='jbl-face jbl-back';
+      back.style.background=d.dark;
+      back.style.width=BW+'px';
+      back.style.height=BD+'px';
+
+      const right=document.createElement('div');
+      right.className='jbl-face jbl-right';
+      right.style.background=d.dark;
+      right.style.opacity='.85';
+      right.style.width=BD+'px';
+      right.style.height=BH+'px';
+
+      const left2=document.createElement('div');
+      left2.className='jbl-face jbl-left';
+      left2.style.background=d.dark;
+      left2.style.opacity='.85';
+      left2.style.width=BD+'px';
+      left2.style.height=BH+'px';
+
+      const bottom2=document.createElement('div');
+      bottom2.className='jbl-face jbl-bottom';
+      bottom2.style.background=d.dark;
+
+      bl.appendChild(top);bl.appendChild(front);bl.appendChild(back);
+      bl.appendChild(right);bl.appendChild(left2);bl.appendChild(bottom2);
+
+      bl.addEventListener('click',()=>pullBlock(i,bl));
+      row.appendChild(bl);
+    }
+    stack.appendChild(row);
+    yOffset+=BH+GAP;
+  }
+  // Set stack height
+  stack.style.height=(TOTAL_LAYERS*(BH+GAP))+'px';
+}
+
+function pullBlock(layerIdx,bl){
+  if(!jStarted)return;
+  const row=bl.closest('.jrow');
+  if(row.dataset.done==='1')return;
+  row.dataset.done='1';
+  jRemoved++;
+  document.getElementById('jcount').textContent=jRemoved;
+  document.getElementById('jinfo').innerHTML=jData[layerIdx].info;
+
+  if(jMode===2){
+    if(curP===1){p1sc++;document.getElementById('p1s').textContent=p1sc;}
+    else{p2sc++;document.getElementById('p2s').textContent=p2sc;}
+    curP=curP===1?2:1;
+    updateTurnLabel();
+    document.getElementById('p1badge').style.opacity=curP===1?'1':'0.4';
+    document.getElementById('p2badge').style.opacity=curP===2?'1':'0.4';
+  }
+
+  // Animate blocks in this row falling out
+  row.querySelectorAll('.jbl').forEach((b,idx)=>{
+    setTimeout(()=>b.classList.add('falling'),idx*80);
+  });
+
+  // Shake tower
+  setTimeout(()=>{
+    document.getElementById('jenga-scene').classList.add('shaking');
+    setTimeout(()=>document.getElementById('jenga-scene').classList.remove('shaking'),400);
+  },150);
+
+  if(jRemoved>=4){
+    setTimeout(()=>{
+      document.getElementById('jcollapse').style.display='block';
+      // Cascade all remaining blocks
+      document.querySelectorAll('.jrow[data-done="0"] .jbl').forEach((b,i)=>{
+        setTimeout(()=>b.classList.add('falling'),i*50);
+      });
+      if(jMode===2){
+        setTimeout(()=>{
+          const w=document.getElementById('jwinner');
+          const wt=document.getElementById('jwintext');
+          w.style.display='block';
+          if(p1sc>p2sc)wt.textContent=`Player 1 wins! ${p1sc} vs ${p2sc} blocks`;
+          else if(p2sc>p1sc)wt.textContent=`Player 2 wins! ${p2sc} vs ${p1sc} blocks`;
+          else wt.textContent=`Tie! Both pulled ${p1sc} blocks`;
+        },1200);
+      }
+    },600);
+  }
+}
+
+function startJenga(mode){
+  jMode=mode;jStarted=true;
+  document.getElementById('jmode').style.display='none';
+  document.getElementById('jstatus').style.display='block';
+  if(mode===2){document.getElementById('p2badge').style.display='flex';}
+  updateTurnLabel();
+  document.getElementById('jinfo').innerHTML='Pull a block from any layer! Each block reveals a cause of the 2008 crash.';
+}
+
+function updateTurnLabel(){
+  if(jMode===1)return;
+  document.getElementById('turnlbl').textContent=`Player ${curP}'s turn`;
+}
+
+function resetJenga(){
+  jStarted=false;jMode=1;jRemoved=0;p1sc=0;p2sc=0;curP=1;
+  document.getElementById('jmode').style.display='block';
+  document.getElementById('jstatus').style.display='none';
+  document.getElementById('p1s').textContent='0';
+  document.getElementById('p2s').textContent='0';
+  document.getElementById('p2badge').style.display='none';
+  buildJengaTower();
+}
+
+/* JENGA 3D DRAG ROTATION */
+const scene=document.getElementById('jenga-scene');
+function applyRotation(){scene.style.transform=`rotateX(${rotX}deg) rotateY(${rotY}deg)`;}
+
+scene.addEventListener('mousedown',e=>{
+  if(e.target.closest('.jbl'))return;
+  isDragging=true;lastMX=e.clientX;lastMY=e.clientY;
+  scene.style.cursor='grabbing';
+});
+document.addEventListener('mousemove',e=>{
+  if(!isDragging)return;
+  rotY+=(e.clientX-lastMX)*.5;
+  rotX-=(e.clientY-lastMY)*.3;
+  rotX=Math.max(-25,Math.min(25,rotX));
+  lastMX=e.clientX;lastMY=e.clientY;
+  applyRotation();
+});
+document.addEventListener('mouseup',()=>{isDragging=false;scene.style.cursor='grab';});
+
+let jTouchStart=null;
+scene.addEventListener('touchstart',e=>{
+  if(e.target.closest('.jbl'))return;
+  jengaDragging=true;
+  jTouchStart={x:e.touches[0].clientX,y:e.touches[0].clientY};
+},{passive:true});
+scene.addEventListener('touchmove',e=>{
+  if(!jengaDragging||!jTouchStart)return;
+  e.stopPropagation();
+  rotY+=(e.touches[0].clientX-jTouchStart.x)*.4;
+  rotX-=(e.touches[0].clientY-jTouchStart.y)*.25;
+  rotX=Math.max(-25,Math.min(25,rotX));
+  jTouchStart={x:e.touches[0].clientX,y:e.touches[0].clientY};
+  applyRotation();
+},{passive:true});
+scene.addEventListener('touchend',()=>{jengaDragging=false;},{passive:true});
+
+/* ═══ TIMELINE ═══ */
+function animTL(){document.querySelectorAll('.tli').forEach((el,i)=>setTimeout(()=>el.classList.add('vis'),i*260));}
+
+/* ═══ SALARY BARS ═══ */
+function animSalary(){document.querySelectorAll('.sb-fill').forEach(b=>setTimeout(()=>{b.style.width=b.dataset.w+'%'},300));}
+
+/* ═══ SA QUIZ ═══ */
+let qS=false,qi=0,qsc=0,qan=false;
+const qData=[
+  {q:'On a home loan, what is the collateral?',opts:['Bank vault','The house','Your salary','Government guarantee'],c:1,ex:'Correct — the house secures the loan. If you stop paying, the bank can repossess it. This is why banks demand property valuations.'},
+  {q:'Why did SA banks survive 2008 better than US banks?',opts:['SA had no derivatives','Stricter lending and collateral standards','Special ANC law','SARB printed money'],c:1,ex:'South African banks followed the National Credit Act. No subprime loans allowed. Our collateral standards were higher — proof that good management protects whole economies.'},
+  {q:'What triggers a margin call?',opts:["Your broker's phone rings",'Collateral drops below required value','A trader retires','Interest rates rise'],c:1,ex:'When collateral falls below the agreed threshold, the exposed party demands an immediate top-up. This cascaded globally in 2008.'}
+];
+function initQ(){qS=true;qi=0;qsc=0;renderQ();}
+function renderQ(){
+  const c=document.getElementById('qc');
+  if(qi>=qData.length){c.innerHTML=`<div class="glass" style="padding:24px;text-align:center"><h3 style="color:var(--gold);margin-bottom:8px">${qsc===qData.length?'Perfect!':'Good effort!'}</h3><p class="big">${qsc} / ${qData.length}</p><button class="btn btns" style="margin-top:14px" onclick="qi=0;qsc=0;renderQ()">Try Again</button></div>`;document.getElementById('nqb').style.display='none';return;}
+  const q=qData[qi];qan=false;document.getElementById('nqb').style.display='none';
+  document.getElementById('qs').textContent=qsc;
+  c.innerHTML=`<div class="gb" style="padding:16px 20px;margin-bottom:12px"><p style="font-size:11px;color:var(--muted);margin-bottom:7px">Q${qi+1}/${qData.length}</p><h3 style="font-size:clamp(1.1rem,2.5vw,1.4rem);line-height:1.35">${q.q}</h3></div>${q.opts.map((o,i)=>`<button class="qopt" onclick="ansa(${i})">${o}</button>`).join('')}<div id="qex"></div>`;
+}
+function ansa(ch){if(qan)return;qan=true;const q=qData[qi];document.querySelectorAll('.qopt').forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add('ok');else if(i===ch&&ch!==q.c)b.classList.add('ng');});if(ch===q.c)qsc++;document.getElementById('qs').textContent=qsc;document.getElementById('qex').innerHTML=`<div class="fact" style="margin-top:10px;font-size:clamp(12px,1.7vw,14px)">${q.ex}</div>`;document.getElementById('nqb').style.display='inline-block';}
+function nq(){qi++;renderQ();}
+
+/* ═══ FINAL QUIZ ═══ */
+let fqS=false,fqi=0,fqsc=0,fqan=false;
+const fqData=[
+  {q:'What is collateral?',opts:['A cryptocurrency','An asset pledged as security for a loan','A JSE listing fee','A bank account type'],c:1},
+  {q:'What is a margin call?',opts:['A broker calling at midnight','A demand to top up collateral','A type of investment','A central bank rate'],c:1},
+  {q:'OTC stands for?',opts:['Over The Counter','Official Treasury Certificate','Outside The Country','Online Trading Centre'],c:0},
+  {q:'Best degree for this career?',opts:['BA Humanities','BCom Finance or Accounting','LLB Law','BSc Physics'],c:1},
+  {q:'Main cause of the 2008 crisis?',opts:['Crypto crash','Overvalued collateral and poor risk management','JSE closed','SARB raised rates'],c:1}
+];
+function initFQ(){fqS=true;fqi=0;fqsc=0;renderFQ();}
+function renderFQ(){
+  fqan=false;document.getElementById('nfqb').style.display='none';document.getElementById('frb').style.display='none';document.getElementById('frp').style.display='none';
+  const c=document.getElementById('fqc');
+  if(fqi>=fqData.length){showFR();return;}
+  const q=fqData[fqi];document.getElementById('fqs').textContent=fqsc;document.getElementById('fqt').textContent=fqData.length;
+  c.innerHTML=`<div class="gb" style="padding:16px 20px;margin-bottom:12px"><div style="height:3px;border-radius:50px;background:rgba(255,255,255,.1);margin-bottom:10px"><div style="width:${fqi/fqData.length*100}%;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:50px"></div></div><p style="font-size:11px;color:var(--muted);margin-bottom:7px">Q${fqi+1}/${fqData.length}</p><h3 style="font-size:clamp(1.1rem,2.5vw,1.4rem);line-height:1.35">${q.q}</h3></div>${q.opts.map((o,i)=>`<button class="qopt" onclick="ansfq(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}`;
+}
+function ansfq(ch){if(fqan)return;fqan=true;const q=fqData[fqi];document.querySelectorAll('#fqc .qopt').forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add('ok');else if(i===ch&&ch!==q.c)b.classList.add('ng');});if(ch===q.c)fqsc++;document.getElementById('fqs').textContent=fqsc;document.getElementById(fqi===fqData.length-1?'frb':'nfqb').style.display='inline-block';}
+function nfq(){fqi++;renderFQ();}
+function showFR(){
+  document.getElementById('fqc').innerHTML='';document.getElementById('nfqb').style.display='none';document.getElementById('frb').style.display='none';
+  const sc=fqsc,mx=fqData.length;let msg,col;
+  if(sc===mx){msg='PERFECT. Finance school is calling.';col='var(--gold)';}
+  else if(sc>=4){msg='Excellent. You clearly paid attention.';col='var(--teal)';}
+  else if(sc>=3){msg='Solid. Keep learning.';col='var(--green)';}
+  else{msg='Good try. Come ask me more questions!';col='var(--muted)';}
+  const rp=document.getElementById('frp');rp.style.display='block';
+  rp.innerHTML=`<div class="glass" style="padding:clamp(20px,3vw,28px);text-align:center;max-width:440px;margin:0 auto"><div style="font-size:clamp(40px,7vw,58px);font-weight:800;color:${col};font-family:'Syne',sans-serif;margin-bottom:6px">${sc}/${mx}</div><p style="font-size:clamp(14px,2vw,17px);color:var(--white);margin-bottom:14px">${msg}</p><div style="display:flex;gap:12px;justify-content:center"><button class="btn btns" onclick="fqi=0;fqsc=0;renderFQ()">Retry</button><button class="btn btns btng" onclick="go(11)">Finish</button></div></div>`;
+}
+
+/* ═══ INIT ═══ */
+buildJengaTower();
+go(0);
+</script>
+</body>
+</html>
